@@ -35,7 +35,7 @@ jobs:
 
       - name: 检查没有把个人数据带进仓库
         run: |
-          if git grep -nIE "D:\\\\voice-lab|deepseek-harness|东方ai培训|refB-original" -- ':!docs' ':!README.md'; then
+          if git grep -nIE "D:\\\\voice-lab|deepseek-harness|东方ai培训|refB-original" -- ':!.github' ':!docs' ':!README.md'; then
             echo "::error::仓库里出现了个人路径"
             exit 1
           fi

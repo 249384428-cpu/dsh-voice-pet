@@ -215,10 +215,10 @@ def _ensure_obsidian_dirs():
             with open(readme, "w", encoding="utf-8") as f:
                 f.write(
                     "# 小肥鱼的文件夹\n\n"
-                    "这是桌宠小肥鱼自己用的地方。\n\n"
-                    "- `日记/`：每天一篇，记当天和爸爸聊了什么\n"
+                    "这是桌宠自己用的地方。\n\n"
+                    "- `日记/`：每天一篇，记当天聊了什么\n"
                     "- `记忆.md`：她记得的事（最近对话的索引）\n\n"
-                    "由 `D:\\voice-lab\\voice_chat.py` 自动写入，可以自己翻看，改坏了也没关系。\n"
+                    "由 dsh-voice-pet 自动写入，可以自己翻看，改坏了也没关系。\n"
                 )
         return True
     except Exception as e:
