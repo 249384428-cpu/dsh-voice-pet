@@ -1,5 +1,7 @@
 # dsh-voice-pet
 
+![桌宠效果：她拿着平板，头顶气泡在说话](docs/screenshot.png)
+
 给 [DeepSeek Harness](https://github.com/deepseek-ai) 的 Live2D 桌宠插件
 [`dsh-pet-live2d`](https://github.com/A8Chann/dsh-pet-live2d) 加一套**语音对话 + AI 驱动互动**。
 
