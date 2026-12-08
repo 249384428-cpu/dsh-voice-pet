@@ -1,0 +1,7 @@
+# 运行本项目需要，不含模型权重
+faster-whisper>=1.1
+sounddevice>=0.5
+numpy>=1.24
+pynput>=1.8
+pypinyin>=0.51
+psutil>=5.9

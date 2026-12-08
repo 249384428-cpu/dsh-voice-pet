@@ -1,0 +1,65 @@
+{
+  "_说明": "复制成 config.json 后改成你自己的配置。config.json 不会被提交（在 .gitignore 里）。",
+
+  "root": ".",
+  "gpt_sovits_repo": "GPT-SoVITS-main",
+
+  "ref_audio": "ref/reference.wav",
+  "prompt_text": "这段填参考音里说的那句原话，要和音频逐字对应。",
+  "whisper_dir": "models/whisper-small",
+  "out_dir": "out/chat",
+
+  "llm": {
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-chat",
+    "api_key": "",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "max_tokens": 200,
+    "temperature": 0.8
+  },
+
+  "persona": {
+    "name": "小肥鱼",
+    "text": "你叫小肥鱼，是住在爸爸电脑屏幕里的小家伙。说话自然、口语、简短，一到两句话，最多 60 个字。知道就说，不知道就说不知道，不要编。"
+  },
+
+  "wake": {
+    "phrases": ["小肥鱼", "小鱼"],
+    "pinyin_target": ["xiao", "fei", "yu"]
+  },
+
+  "sleep_words": [
+    "去玩吧", "你去玩", "没事了", "不用了", "休息吧", "睡觉吧", "先这样", "退下"
+  ],
+
+  "hotkeys": {
+    "wake": "alt_gr",
+    "sleep": "ctrl_r"
+  },
+
+  "audio": {
+    "output_device": "auto"
+  },
+
+  "tts": {
+    "speed": 1.0,
+    "temperature": 0.8,
+    "top_k": 8,
+    "seed": 42
+  },
+
+  "obsidian": {
+    "vault": "",
+    "folder": "小肥鱼"
+  },
+
+  "hindsight": {
+    "base_url": "http://127.0.0.1:9077",
+    "bank": ""
+  },
+
+  "brain": {
+    "port": 8768,
+    "phase_lines": true
+  }
+}
