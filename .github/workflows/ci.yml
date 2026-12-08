@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: 语法检查
+        run: |
+          python -m py_compile config.py voice_chat.py react_server.py bubble.py wake_match.py watch-voice.py fix-voice.py is_running.py
+          echo "所有 Python 文件语法通过"
+
+      - name: 配置默认值自检
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, '.')
+          import config
+          c = config.CFG
+          assert c["persona"]["text"], "persona 不能为空"
+          assert c["wake"]["phrases"], "唤醒词不能为空"
+          assert c["hotkeys"]["wake"], "唤醒快捷键不能为空"
+          assert c["llm"]["base_url"].startswith("http"), "llm.base_url 不合法"
+          print("配置默认值 OK：唤醒词", c["wake"]["phrases"], "快捷键", c["hotkeys"])
+          PY
+
+      - name: 检查没有把个人数据带进仓库
+        run: |
+          if git grep -nIE "D:\\\\voice-lab|deepseek-harness|东方ai培训|refB-original" -- ':!docs' ':!README.md'; then
+            echo "::error::仓库里出现了个人路径"
+            exit 1
+          fi
+          echo "没有个人路径"
